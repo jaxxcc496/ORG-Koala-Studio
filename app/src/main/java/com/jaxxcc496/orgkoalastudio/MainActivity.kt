@@ -47,7 +47,7 @@ private fun StudioScreen(context: Context) {
     fun scanMidi() {
         val manager = context.getSystemService(Context.MIDI_SERVICE) as? MidiManager
         midiDevices = manager?.devices?.map { info ->
-            "${info.properties.getString(MidiManager.PROPERTY_NAME) ?: "MIDI ${info.id}"} · ${info.inputPortCount} in / ${info.outputPortCount} out"
+            "MIDI ${info.id} · ${info.inputPortCount} in / ${info.outputPortCount} out"
         } ?: emptyList()
     }
     MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFFFFB74D), secondary = Color(0xFF80CBC4), background = Color(0xFF101114), surface = Color(0xFF1B1D22))) {
